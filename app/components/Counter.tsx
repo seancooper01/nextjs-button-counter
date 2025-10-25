@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ChangeEvent } from "react";
+import { useState, useId, type ChangeEvent } from "react";
 
 export default function Counter({ initialCount = 0, initialStep = 1 }) {
     const [count, setCount] = useState<number>(initialCount);
@@ -16,6 +16,7 @@ export default function Counter({ initialCount = 0, initialStep = 1 }) {
         const next = Math.max(1, Number(e.target.value) || 1);
         setStep(next);
     };
+    const stepId = useId();
     return(
         <section    
         aria-label="Counter"
@@ -29,19 +30,20 @@ export default function Counter({ initialCount = 0, initialStep = 1 }) {
         }}
         >
             <div>
-                <label htmlFor="step-input" style={{ fontWeight: 600}}>
+                <label htmlFor={stepId} style={{ fontWeight: 600}}>
                     Step
                 </label>
                 <input 
-                id="step-input"
+                id={stepId}
                 type="number"
                 min={1}
                 value={step}
                 onChange={onStepChange}
+                inputMode="numeric"
                 style={{ width: "100%", padding: "8px", marginTop: "6px"}}
                 />
             </div>
-            <div aria-live="polite" style={{ fontSize: 18, fontWeight: 700 }}>
+            <div aria-live="polite" role='status' style={{ fontSize: 18, fontWeight: 700 }}>
                 Count: {count}
             </div>
             <div style={{ display: "flex", gap: 8}}>
