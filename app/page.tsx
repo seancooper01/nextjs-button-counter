@@ -5,7 +5,7 @@ export default function Home () {
     <main style ={{textAlign: "center", padding: "20px", }}>
       <h1>Button Counter</h1>
       <Counter/>
-      <Counter/>
+      <Counter initialCount={5} initialStep={2}/>
     </main>
   );
 }
